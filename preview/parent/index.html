@@ -4467,9 +4467,22 @@ const WEEK12_PRESET = {
   },
   notes:{ sun:'🌟 الْيَوْمَ نُرَاجِعُ وِحْدَةَ وَطَنِي!', mon:'📚 لَا تَنْسَيْ وَاجِبَ الْمَدْرَسَةِ.', tue:'✍️ الْيَوْمَ قِرَاءَةٌ وَإِمْلَاءٌ، يَلَّا!', wed:'🌾 نَبْدَأُ عَالَمَ الْمَزْرَعَةِ!', thu:'🎵 يَوْمُ النَّشِيدِ!' }
 };
+/* خطة الأسبوع 14 (30 نوفمبر – 3 ديسمبر 2026) كما وردت في خطة المدرسة الأسبوعية. الأحد 29 نوفمبر إجازة.
+   أرقام الصفحات في ملف المدرسة (١٣٣، ١٣٤، ١٣٥، ١٣٦، ١٣٧، ١٣٩، ١٤٠) تطابق صفحات المحطات نفسها في «كتابي». */
+const WEEK14_PRESET = {
+  label:'الأسبوع 14 (30 نوفمبر – 3 ديسمبر)',
+  days:{
+    sun:[],
+    mon:[{path:'u4l1/style',label:'درس رحلة حبة قمح — المكوّن: أستخدم (ص ١٣٣)'},{path:'u4l1/transform',label:'المكوّن: أحوّل (ص ١٣٤)'}],
+    tue:[{path:'u4l1/express',label:'درس رحلة حبة قمح — المكوّن: أعبّر (ص ١٣٦)'},{path:'u4l1/khat',label:'واجب ص ١٣٥: أرسم بخطي الجميل'}],
+    wed:[{path:'u4l2/read',label:'الدرس ٢ «من أنا؟»: قراءة النص قراءة جهرية سليمة (ص ١٣٧–١٣٨)'},{path:'u4l1/dict',label:'إملاء المدرسة «أنا حبة قمح صفراء ناعمة الملمس»: تدريب الكتابة في صفحة أكتب (ص ١٣٢)'}],
+    thu:[{path:'u4l2/quiz',label:'درس من أنا؟ — الفهم والاستيعاب: أجيب (ص ١٣٩)'},{path:'u4l2/vocab',label:'المكوّن: أنمّي لغتي (ص ١٤٠)'}],
+  },
+  notes:{ mon:'📚 لَا تَنْسَيْ وَاجِبَ الْمَدْرَسَةِ.', tue:'✍️ الْيَوْمَ تَعْبِيرٌ وَخَطٌّ، يَلَّا!', wed:'📖 دَرْسٌ جَدِيدٌ: مَنْ أَنَا؟', thu:'📚 لَا تَنْسَيْ وَاجِبَ الْمَدْرَسَةِ.' }
+};
 /* خطط المدرسة المدمجة في اللعبة (من الملف الأسبوعي الذي يرسله بابا) مع تاريخ أسبوعها.
    تتفعّل تلقائيًا في أسبوعها (ومن الجمعة التي قبله) ما لم يحفظ بابا خطة خاصة به، فتضيء اللمبة بدون أي ضغطة. */
-const PLAN_PRESETS = [ {from:'2026-11-08', to:'2026-11-12', plan:WEEK12_PRESET} ];
+const PLAN_PRESETS = [ {from:'2026-11-08', to:'2026-11-12', plan:WEEK12_PRESET}, {from:'2026-11-29', to:'2026-12-03', plan:WEEK14_PRESET} ];
 function presetNow(){ const t=dayKey(), ahead=dayKey(Date.now()+2*86400000); const e=PLAN_PRESETS.find(x=> ahead>=x.from && t<=x.to); return e? e.plan : null; }
 function planHasItems(wp){ return !!(wp && wp.days && (Object.values(wp.days).some(a=>a && a.length) || Object.values(wp.notes||{}).some(Boolean))); }
 /* الخطة التي تتبعها اللمبة فعلًا: خطة بابا المحفوظة، وإلا خطة المدرسة المدمجة لهذا الأسبوع.
@@ -4500,7 +4513,7 @@ function allTargets(){
   return out;
 }
 function tabPlan(){
-  Parent.ensure(); const saved=S.parent.weekPlan; const eff=effectivePlan(); const bp=presetNow(); const latest=PLAN_PRESETS[PLAN_PRESETS.length-1].plan;
+  Parent.ensure(); const saved=S.parent.weekPlan; const eff=effectivePlan(); const bp=presetNow(); const latest=bp || PLAN_PRESETS[PLAN_PRESETS.length-1].plan;   /* زر «حمّل خطة المدرسة» يحمّل خطة هذا الأسبوع إن وُجدت، وإلا آخر خطة */
   const off=!!(saved && saved.off) && !eff; const auto=!!eff && eff===bp && eff!==saved;
   const wp = JSON.parse(JSON.stringify(eff || (off? null : saved) || {label:'', days:{}, notes:{}})); delete wp.off;
   wp.days=wp.days||{}; wp.notes=wp.notes||{};
